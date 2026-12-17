@@ -442,6 +442,35 @@ for i in range(1, len(rows) + 1):
     r = rows[i]
     if r.id in (5400, 2672, 2589): print("secondary", r.id, r.advice)
 
+# --- Alchemy is recognised: profession, recipes, profit list, recipe items ---
+L.execute("""
+CURRENT = "Mage"; PROFS = {1, 2}
+PROFS_INFO = { {name="Alchemy", rank=60, line=171}, {name="Herbalism", rank=70, line=182} }
+ITEMS[118] = { "Minor Healing Potion", 5 }
+ITEMS[2455] = { "Minor Mana Potion", 5 }
+ITEMS[2447] = { "Peacebloom", 1 }
+ITEMS[765] = { "Silverleaf", 1 }
+ITEMS[3371] = { "Empty Vial", 1 }
+ITEMS[5401] = { "Recipe: Elixir of Minor Agility", 10, 9, 6 }
+AH[2447] = 10; AH[765] = 10; AH[118] = 1000
+VENDOR_BUY = { [3371] = 4 }
+BAGS = { [0] = { {2447, 4}, {765, 4}, {5401, 1} } }
+RECIPES = { [30] = { name = "Minor Healing Potion", learned = true, relativeDifficulty = 1, out = 118, qty = 1, mats = { {2447, 1}, {765, 1}, {3371, 1} } } }
+TRADE_PROF = { professionID = 171, professionName = "Alchemy" }
+""")
+fire("PLAYER_ENTERING_WORLD")
+fire("TRADE_SKILL_SHOW")
+mprofs = dict(L.globals().GuldbogDB.chars["Mage-Realm"].profs)
+print("mage profs:", sorted(mprofs.keys()))
+assert 171 in mprofs and 182 in mprofs
+rows, _ = ns.BuildCraftRows()
+alch = [rows[i] for i in range(1, len(rows) + 1) if rows[i].skill == 171]
+for r in alch: print("alchemy craft", r.id, "cost", r.cost, "sale", r.sale, r.via, "gain", r.gain)
+assert alch and alch[0].id == 118 and alch[0].gain and alch[0].gain > 0
+rows, _ = ns.BuildRows()
+adv = {rows[i].id: rows[i].advice for i in range(1, len(rows) + 1) if rows[i].id in (2447, 5401)}
+print("alchemy advice:", adv)
+
 # --- Friends tab ---
 L.execute("""
 CURRENT = "Warrior"

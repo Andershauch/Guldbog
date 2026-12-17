@@ -30,7 +30,7 @@ CurseForge: https://www.curseforge.com/wow/addons/guldbog
 
 1. Log ind på **hver** karakter én gang. Så husker Guldbog deres tasker og fag.
 2. Gå til banken på hver karakter, så banken også kommer med.
-   Åbn også hvert fag-vindue (fx Mining, Blacksmithing, Cooking, First Aid) én gang. Så ved Guldbog, hvilke opskrifter du kan, og hvilke der er grå.
+   Åbn også hvert fag-vindue (fx Mining, Blacksmithing, Alchemy, Cooking, First Aid) én gang. Så ved Guldbog, hvilke opskrifter du kan, og hvilke der er grå.
 3. Lav en fuld scanning i Auctionator ved auktionshuset.
 4. Klik på mønt-knappen ved minimappet, eller skriv `/guldbog`, for at åbne vinduet. Knappen kan trækkes rundt langs kanten, og `/guldbog ikon` skjuler eller viser den. Hold musen over en vare for at se, hvem der har den.
 5. **Klik** på en "Sælg på AH"-linje, mens auktionshuset er åbent. Så åbner varen i Auctionators sælg-fane (eller spillets egen, hvis Auctionator mangler), og du trykker selv på Post. Varen skal ligge i tasken på den karakter, du spiller.
@@ -110,6 +110,7 @@ Bundne ting (soulbound) vises ikke.
 
 ## Beslutninger
 
+- 2026-12-17: Alchemy, Herbalism og Engineering kendes nu. De manglede i fag-listen i `Data.lua`, så opskrifterne blev aldrig læst, og potions kom ikke med i Crafting-listen (klage fra en bruger).
 - 2026-11-20: Ikon og stil er "Møntseglet": en guldmønt med en åben bog præget i midten. Rund, så den passer i minimap-knappen. Kildefiler og PNG i `grafik/`, spillets version i `Guldbog/Media/Guldbog.tga` (64×64).
 - 2026-11-20: Forever flytter karakterer mellem shards, og servernavnet følger med. Guldbog genkender derfor en karakter på spillets faste id (GUID) og slår dubletter sammen, så bank og opskrifter bevares.
 - 2026-11-20: Karakterer kan skjules under Indstillinger. Data slettes ikke, så det kan fortrydes.

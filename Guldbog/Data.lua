@@ -11,6 +11,9 @@ ns.SKILL = {
   COOKING = 185,
   FIRST_AID = 129,
   FISHING = 356,
+  ALCHEMY = 171,
+  HERBALISM = 182,
+  ENGINEERING = 202,
 }
 
 -- Secondary professions every character can have on top of the two primary ones.
@@ -27,6 +30,9 @@ ns.PROF_NAMES = {
   [185] = "Cooking",
   [129] = "First Aid",
   [356] = "Fishing",
+  [171] = "Alchemy",
+  [182] = "Herbalism",
+  [202] = "Engineering",
 }
 
 local S = ns.SKILL
@@ -74,6 +80,22 @@ ns.USED_BY = {
   [783]  = S.LEATHERWORKING, -- Light Hide
   [2319] = S.LEATHERWORKING, -- Medium Leather
   [4232] = S.LEATHERWORKING, -- Medium Hide
+
+  -- Alchemy: herbs and vials
+  [2447] = S.ALCHEMY, -- Peacebloom
+  [765]  = S.ALCHEMY, -- Silverleaf
+  [2449] = S.ALCHEMY, -- Earthroot
+  [785]  = S.ALCHEMY, -- Mageroyal
+  [2450] = S.ALCHEMY, -- Briarthorn
+  [2453] = S.ALCHEMY, -- Bruiseweed
+  [2452] = S.ALCHEMY, -- Swiftthistle
+  [3820] = S.ALCHEMY, -- Stranglekelp
+  [3355] = S.ALCHEMY, -- Wild Steelbloom
+  [3369] = S.ALCHEMY, -- Grave Moss
+  [3356] = S.ALCHEMY, -- Kingsblood
+  [3357] = S.ALCHEMY, -- Liferoot
+  [3371] = S.ALCHEMY, -- Empty Vial
+  [3372] = S.ALCHEMY, -- Leaded Vial
 }
 
 -- Profession tools: always kept, never suggested for sale.
@@ -91,8 +113,10 @@ ns.RECIPE_CLASS = 9
 ns.RECIPE_SUBCLASS = {
   [1] = S.LEATHERWORKING,
   [2] = S.TAILORING,
+  [3] = S.ENGINEERING,
   [4] = S.BLACKSMITHING,
   [5] = S.COOKING,
+  [6] = S.ALCHEMY,
   [7] = S.FIRST_AID,
   [8] = S.ENCHANTING,
   [9] = S.FISHING,
