@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.4 – 2026-12-17
+- Alchemy, Herbalism and Engineering are now recognised. Potions show in the Crafting list with their profit, and herbs and vials are suggested for your alchemists.
+
 ## 0.17.3 – 2026-11-22
 - The minimap button now sits on the edge of the minimap, also on larger minimaps.
 
