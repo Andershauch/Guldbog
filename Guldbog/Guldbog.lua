@@ -126,15 +126,23 @@ local function bankList()
   return list
 end
 
+local function profByName(name)
+  for id, n in pairs(ns.PROF_NAMES) do
+    if n == name then return id end
+  end
+end
+
 local function scanProfessions()
   local profs = {}
   if GetProfessions then
-    -- prof1, prof2, archaeology, fishing, cooking (first aid isn't always listed)
+    -- prof1, prof2, archaeology, fishing, cooking, and whatever else this
+    -- client lists (first aid isn't always there). Gaps are nil.
     local idx = { GetProfessions() }
-    for i = 1, 5 do
+    for i = 1, select("#", GetProfessions()) do
       if idx[i] then
-        local _, _, rank, _, _, _, skillLine = GetProfessionInfo(idx[i])
-        if skillLine and ns.PROF_NAMES[skillLine] then profs[skillLine] = rank end
+        local name, _, rank, _, _, _, skillLine = GetProfessionInfo(idx[i])
+        local id = (skillLine and ns.PROF_NAMES[skillLine] and skillLine) or profByName(name)
+        if id then profs[id] = rank end
       end
     end
   end
@@ -157,12 +165,6 @@ local function scanProfessions()
     end
   end
   c.profs = profs
-end
-
-local function profByName(name)
-  for id, n in pairs(ns.PROF_NAMES) do
-    if n == name then return id end
-  end
 end
 
 local DIFFICULTY = { [0] = "optimal", [1] = "medium", [2] = "easy", [3] = "trivial" }
@@ -568,7 +570,7 @@ local function whoUses(itemID)
     for skill in pairs(c.profs or {}) do
       local t = c.trade and c.trade[skill]
       local uses
-      if t then uses = t.mats[itemID] else uses = ns.USED_BY[itemID] == skill end
+      if t then uses = t.mats[itemID] else uses = ns.UsedBy(itemID, skill) end
       if uses then
         out[#out + 1] = shortName(key) .. " (" .. ns.PROF_NAMES[skill] .. ")"
       end

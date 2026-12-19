@@ -471,6 +471,31 @@ rows, _ = ns.BuildRows()
 adv = {rows[i].id: rows[i].advice for i in range(1, len(rows) + 1) if rows[i].id in (2447, 5401)}
 print("alchemy advice:", adv)
 
+# --- Fixed material list: shared materials, and professions past slot 5 ---
+L.execute("""
+CURRENT = "Gnome"
+PROFS_INFO = { {name="Engineering", rank=120, line=202}, {name="Mining", rank=125, line=186},
+               [6] = {name="First Aid", rank=80, line=129} }
+local saved = GetProfessions
+function GetProfessions() return 1, 2, nil, nil, nil, 6 end
+ITEMS[2841] = { "Bronze Bar", 50 }
+ITEMS[4338] = { "Mageweave Cloth", 25 }
+ITEMS[13463] = { "Dreamfoil", 40 }
+AH[2841] = 300; AH[4338] = 200; AH[13463] = 500
+BAGS = { [0] = { {2841, 5}, {4338, 10}, {13463, 3} } }
+""")
+fire("PLAYER_ENTERING_WORLD")
+L.execute("GetProfessions = function() return PROFS[1], PROFS[2] end")
+gprofs = sorted(dict(L.globals().GuldbogDB.chars["Gnome-Realm"].profs).keys())
+print("gnome profs:", gprofs)
+assert gprofs == [129, 186, 202]
+assert ns.UsedBy(2841, 202) and ns.UsedBy(2841, 164) and not ns.UsedBy(2841, 197)
+rows, _ = ns.BuildRows()
+gadv = {rows[i].id: rows[i].advice for i in range(1, len(rows) + 1) if rows[i].id in (2841, 4338, 13463)}
+print("gnome advice:", gadv)
+assert "Gnome (Engineering)" in gadv[2841]
+assert "Gnome (First Aid)" in gadv[4338]
+
 # --- Friends tab ---
 L.execute("""
 CURRENT = "Warrior"

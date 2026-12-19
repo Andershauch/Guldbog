@@ -110,6 +110,7 @@ Bundne ting (soulbound) vises ikke.
 
 ## Beslutninger
 
+- 2026-12-19: Gennemgang af fag efter brugerklager. Alle 12 fag i Forever (9 primære, 3 sekundære) kendes. Den faste materialeliste i `Data.lua`, som bruges, før et fag-vindue er åbnet, dækker nu op til skill 300 og Engineering, og et materiale kan høre til flere fag (fx Bronze Bar til Blacksmithing og Engineering, Mageweave til Tailoring og First Aid). Fag læses også, hvis klienten lister flere end fem, og efter navn, hvis id mangler.
 - 2026-12-17: Alchemy, Herbalism og Engineering kendes nu. De manglede i fag-listen i `Data.lua`, så opskrifterne blev aldrig læst, og potions kom ikke med i Crafting-listen (klage fra en bruger).
 - 2026-11-20: Ikon og stil er "Møntseglet": en guldmønt med en åben bog præget i midten. Rund, så den passer i minimap-knappen. Kildefiler og PNG i `grafik/`, spillets version i `Guldbog/Media/Guldbog.tga` (64×64).
 - 2026-11-20: Forever flytter karakterer mellem shards, og servernavnet følger med. Guldbog genkender derfor en karakter på spillets faste id (GUID) og slår dubletter sammen, så bank og opskrifter bevares.
