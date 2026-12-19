@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.5 – 2026-12-19
+- Materials up to skill 300 (Mithril, Thorium, Mageweave, Runecloth, high-level herbs, dust and shards, Engineering parts) are suggested for your crafters, also before you have opened their profession window.
+- A material can belong to several professions, e.g. Bronze Bar for Blacksmithing and Engineering, and cloth for Tailoring and First Aid.
+- Professions are read more reliably from the game.
+- Tip: open each profession window once on each character, so Guldbog knows your recipes.
+
 ## 0.17.4 – 2026-12-17
 - Alchemy, Herbalism and Engineering are now recognised. Potions show in the Crafting list with their profit, and herbs and vials are suggested for your alchemists.
 
